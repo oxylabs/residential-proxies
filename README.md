@@ -79,7 +79,7 @@ Residential Proxies use a backconnect gateway instead of a static IP list. Each 
 ### Basic Setup Flow
 
 1. **Purchase a proxy plan.** Access the global residential IP pool directly from the dashboard.
-2. **Create proxy credentials.** Generate a username and password in the [Oxylabs dashboard](https://dashboard.oxylabs.io/en/).
+2. **Create proxy credentials.** Generate a username and password in the [Oxylabs dashboard](https://dashboard.oxylabs.io/en/?utm_source=github&utm_medium=referral&utm_content=residential-proxies&groupid=877).
 3. **Send a test request.** Route traffic through the gateway and the rotating port:
 
 ```bash
@@ -171,4 +171,4 @@ For detailed configuration, advanced usage, and multi-language code examples, ch
 
 ## Contact Us
 
-If you have questions or need support, reach out to us at support@oxylabs.io, or through live chat, accessible via [Oxylabs Dashboard](https://dashboard.oxylabs.io/en/), or join our [Discord community](https://discord.gg/Pds3gBmKMH). For enterprise-related inquiries, contact your dedicated account manager.
+If you have questions or need support, reach out to us at support@oxylabs.io, or through live chat, accessible via [Oxylabs Dashboard](https://dashboard.oxylabs.io/en/?utm_source=github&utm_medium=referral&utm_content=residential-proxies&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). For enterprise-related inquiries, contact your dedicated account manager.
