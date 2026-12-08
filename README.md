@@ -7,8 +7,6 @@
 <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/💬_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
 <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/▶️_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 
-# Residential Proxies
-
 - [What are Residential Proxies?](#what-are-residential-proxies)
     + [How the Proxy Pool Works](#how-the-proxy-pool-works)
     + [Core Features](#core-features)
@@ -23,6 +21,9 @@
 - [Fair Usage Policy](#fair-usage-policy)
 - [Learn More](#learn-more)
 - [Contact Us](#contact-us)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
 
 Welcome to the official repository overview for Oxylabs' [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=residential-proxies&groupid=877) This guide provides a technical overview of how our residential proxies work, their core features, and how to implement advanced filtering to optimize your web scraping infrastructure.
 
@@ -160,6 +161,54 @@ To maintain network quality for all users, the service operates under a Fair Usa
 - **Bandwidth-based billing:** Strictly measured by the amount of data transferred (GB).
 - **Unlimited concurrent sessions:** No limits on your concurrent connections.
 - **Ethical usage requirements:** All proxies must be used in accordance with Oxylabs Acceptable Use Policy. Illegal activities, credential stuffing, or DDoS attacks are strictly prohibited and will result in immediate termination.
+
+## Practical use cases
+
+| Use case | What the proxies do for it |
+| --- | --- |
+| Large-scale public data collection | A new IP per request by default, so one address is never the bottleneck |
+| Price and catalogue monitoring | City- and ZIP-level targeting, where prices differ by location |
+| Ad verification and brand protection | Traffic that reads as an ordinary visitor in the market you choose |
+| SERP and marketplace research | Enough pool breadth that a long run does not exhaust the addresses |
+| Multi-step flows and logins | Sticky sessions through `sessid`, extended with `sesstime` when a flow runs long |
+| Travel fare and availability checks | Coordinate and ASN targeting for results that depend on where you appear to be |
+
+## Why choose Oxylabs?
+
+- **One of the largest proxy pools on the market:** 175M+ residential IPs across 195 countries, with country, city, state, ZIP, ASN and coordinate-level targeting.
+- **Stability you can plan around:** an average 99.9% uptime, with 24/7 system maintenance by in-house engineers.
+- **Protocols you already use:** HTTP, HTTPS and SOCKS5, authenticated with a username and password or by whitelisting your IP.
+- **Ethically sourced:** the residential pool is built from informed, consenting participants, and Oxylabs is a founding member of the Ethical Web Data Collection Initiative.
+- **Transparent pricing:** see [pricing](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=residential-proxies&groupid=877) for the current per-GB and per-IP rates.
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### How long does a sticky session last?
+
+A session held with `sessid` lasts ten minutes by default and can be extended with `sesstime`, up to
+24 hours. Without a `sessid` the IP changes with every request.
+
+### Can I guarantee the same exit node for a whole session?
+
+`sessid_oneip` binds a session strictly to one exit node; if that node drops, the request fails with
+a 502 rather than quietly moving to another IP.
+
+### How precisely can I target a location?
+
+Country, city, US state, continent, US ZIP code, ASN and geohash, as listed in the parameter table
+above. City targeting requires a country alongside it.
+
+### Which protocols are supported?
+
+HTTP, HTTPS, HTTP/3 (MASQUE) and SOCKS5.
+
+### Where are these IPs from?
+
+They are provided by Internet Service Providers and sourced from informed, consenting participants.
+Oxylabs is a founding member of the Ethical Web Data Collection Initiative.
 
 ## Learn More
 
