@@ -48,6 +48,7 @@ To provide the best residential proxies for enterprise-level data extraction, ou
 - **Vast proxy pool:** Access millions of ethically sourced, real-device IPs worldwide
 - **Precise geo-targeting:** Filter requests down to the country, state, city, or specific ASN level
 - **Flexible session control:** Choose between per-request IP rotation or sticky sessions (up to 24 hours)
+- **Lookalike sessions:** When an exit node goes offline, continue on an IP matched to the previous one — same city, ISP and device platform — instead of an unrelated address
 - **Advanced fingerprint filtering:** Specify operating systems (Windows, macOS, Android, etc.)
 - **IP version selection:** Choose between IPv4/IPv6 to match target requirements
 - **Unlimited concurrent sessions:** Scale your scraping operations without artificial connection limits
@@ -171,6 +172,7 @@ To maintain network quality for all users, the service operates under a Fair Usa
 | Ad verification and brand protection | Traffic that reads as an ordinary visitor in the market you choose |
 | SERP and marketplace research | Enough pool breadth that a long run does not exhaust the addresses |
 | Multi-step flows and logins | Sticky sessions through `sessid`, extended with `sesstime` when a flow runs long |
+| Multi-profile browsers and account workflows | Lookalike sessions through `sessid_similar_ip`, so a lost exit node is replaced by a matching IP rather than a random one |
 | Travel fare and availability checks | Coordinate and ASN targeting for results that depend on where you appear to be |
 
 ## Why choose Oxylabs?
@@ -195,6 +197,23 @@ A session held with `sessid` lasts ten minutes by default and can be extended wi
 
 `sessid_oneip` binds a session strictly to one exit node; if that node drops, the request fails with
 a 502 rather than quietly moving to another IP.
+
+### What happens when the exit node goes offline mid-session?
+
+With `sessid`, the session continues on whatever IP is free next. `sessid_similar_ip` instead moves it
+to an IP that matches the previous one on city, ISP and device platform, keeping the same session ID
+and expiry time. If no match is available, the request fails with a 502 rather than switching to an
+unrelated address. The change is gradual rather than random, which matters for multi-profile browsers,
+social media and e-commerce workflows that need session consistency. Location parameters (`cc`, `st`,
+`city`) apply to the first IP of the session.
+
+```bash
+curl -x pr.oxylabs.io:7777 \
+  -U "customer-USERNAME-cc-US-city-los_angeles-sessid_similar_ip-abc123-sesstime-30:PASSWORD" \
+  https://ip.oxylabs.io/location
+```
+
+See the [session control documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/session-control?utm_source=github&utm_medium=referral&utm_content=residential-proxies&groupid=877).
 
 ### How precisely can I target a location?
 
