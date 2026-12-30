@@ -47,6 +47,7 @@ To provide the best residential proxies for enterprise-level data extraction, ou
 
 - **Vast proxy pool:** Access millions of ethically sourced, real-device IPs worldwide
 - **Precise geo-targeting:** Filter requests down to the country, state, city, or specific ASN level
+- **Multiple country selection:** Target up to 20 countries from one request by listing them in the username, instead of running a separate request per market
 - **Flexible session control:** Choose between per-request IP rotation or sticky sessions (up to 24 hours)
 - **Lookalike sessions:** When an exit node goes offline, continue on an IP matched to the previous one — same city, ISP and device platform — instead of an unrelated address
 - **Advanced fingerprint filtering:** Specify operating systems (Windows, macOS, Android, etc.)
@@ -73,6 +74,26 @@ You can specify the operating system of the proxy peer. Supported platforms incl
 Why this matters: Matching the proxy's OS with your scraper's TCP and HTTP/browser fingerprints is crucial for managing advanced automated request systems. Aligning the OS selection with your scraper's fingerprint significantly improves success rates.
 
 Read more in the [Platform (OS) documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/advanced-filters/platform-os?utm_source=github&utm_medium=referral&utm_content=residential-proxies&groupid=877).
+
+#### 3. Multiple Country Selection
+
+Rather than setting up a separate request for each market, you can list up to 20 countries in the `cc` parameter and let one rotating request set cover all of them:
+
+```bash
+curl -x pr.oxylabs.io:7777 \
+  -U "customer-USERNAME-cc-DE,FR,GB,US,LT:PASSWORD" \
+  https://ip.oxylabs.io/location
+```
+
+Country codes are ISO 3166-1 alpha-2 and case-insensitive. Exit nodes are distributed in proportion to the
+pool size of each country, so a country with more available IPs serves a larger share of the requests. If one
+of the listed countries has no IPs available, the remaining countries cover the request; if none are
+available, the request returns a 502.
+
+A country list replaces the other location parameters rather than combining with them — city, state,
+continent, ZIP code, geohash, ASN and coordinates do not apply while `cc` carries more than one country.
+
+Read more in the [location settings documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings?utm_source=github&utm_medium=referral&utm_content=residential-proxies&groupid=877).
 
 ## How Residential Proxies Work
 
@@ -174,6 +195,7 @@ To maintain network quality for all users, the service operates under a Fair Usa
 | Multi-step flows and logins | Sticky sessions through `sessid`, extended with `sesstime` when a flow runs long |
 | Multi-profile browsers and account workflows | Lookalike sessions through `sessid_similar_ip`, so a lost exit node is replaced by a matching IP rather than a random one |
 | Travel fare and availability checks | Coordinate and ASN targeting for results that depend on where you appear to be |
+| Multi-market monitoring | Up to 20 countries listed in one username, so a single run covers every market instead of one run each |
 
 ## Why choose Oxylabs?
 
@@ -219,6 +241,20 @@ See the [session control documentation](https://developers.oxylabs.io/products/p
 
 Country, city, US state, continent, US ZIP code, ASN and geohash, as listed in the parameter table
 above. City targeting requires a country alongside it.
+
+### Can one request cover several countries?
+
+Yes. `cc` accepts up to 20 comma-separated ISO 3166-1 alpha-2 country codes, so a single rotating request
+set can draw exit nodes from all of them instead of needing one request per country:
+
+```bash
+curl -x pr.oxylabs.io:7777 \
+  -U "customer-USERNAME-cc-DE,FR,GB,US,LT:PASSWORD" \
+  https://ip.oxylabs.io/location
+```
+
+IPs are spread across the listed countries in proportion to how many are available in each. The other
+location parameters do not apply alongside a country list.
 
 ### Which protocols are supported?
 
